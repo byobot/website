@@ -17,6 +17,9 @@ main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-
 .stage{flex:none;width:34vw;margin-right:6vw}
 .sleeping,.shut .idle{opacity:0}
 .shut .sleeping{opacity:1}
+.eyes{transition:transform .35s ease-in-out}
+.snap{transition:none}
+.look{transform:translateX(-.5px)}
 .ground{height:0.6944vw;margin-top:1.3889vw;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/2.72vw 0.6944vw}
 .copy{width:33.6111vw;display:flex;flex-direction:column}
 h1{margin:0}
@@ -66,25 +69,29 @@ a+a{margin-top:16px}
 </main>
 <script>
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
-const eyes=document.querySelector(".eyes"),box=document.querySelector(".turtle");
-let back;
-function look(x,y){
-const r=box.getBoundingClientRect(),v=box.viewBox.baseVal,b=eyes.getBBox(),k=r.width/v.width;
-const vx=x-r.left-(b.x+b.width/2-v.x)*k,vy=y-r.top-(b.y+b.height/2-v.y)*k,d=Math.hypot(vx,vy);
-const dx=d<r.width*.15?0:Math.round(vx/d),dy=d<r.width*.15?0:Math.round(vy/d);
-eyes.setAttribute("transform",`translate(${dx} ${dy})`);
+const eyes=document.querySelector(".eyes"),wait=(a,b)=>a+Math.random()*(b-a),later=(ms,f)=>setTimeout(f,ms);
+let opening;
+function shut(ms,then){eyes.classList.add("shut");clearTimeout(opening);opening=later(ms,()=>{then&&then();eyes.classList.remove("shut")})}
+function blink(){shut(120)}
+function move(on,how){
+if(how=="turn")return eyes.classList.toggle("look",on);
+eyes.classList.add("snap");shut(140,()=>eyes.classList.toggle("look",on));
+later(200,()=>eyes.classList.remove("snap"));
 }
-function ahead(){eyes.removeAttribute("transform")}
-addEventListener("pointermove",e=>{if(e.pointerType=="mouse")look(e.clientX,e.clientY)});
-document.documentElement.addEventListener("pointerleave",ahead);
-addEventListener("pointerdown",e=>{if(e.pointerType!="mouse"){look(e.clientX,e.clientY);clearTimeout(back);back=setTimeout(ahead,1500)}});
-function blink(){
-eyes.classList.add("shut");
-setTimeout(()=>eyes.classList.remove("shut"),120);
-if(Math.random()<.2)setTimeout(()=>{eyes.classList.add("shut");setTimeout(()=>eyes.classList.remove("shut"),100)},260);
-setTimeout(blink,2500+Math.random()*4000);
+const looks=[["blink","blink"],["turn","turn"],["turn","blink"],["blink","turn"],["turn","turn",true]];
+function next(){
+let busy=300;
+if(Math.random()<.75){blink();if(Math.random()<.2)later(260,blink)}
+else{
+const [there,back,midBlink]=looks[Math.floor(Math.random()*looks.length)],hold=wait(2000,3000);
+move(true,there);
+if(midBlink)later(400+hold/2,blink);
+later(400+hold,()=>move(false,back));
+busy=800+hold;
 }
-setTimeout(blink,1500+Math.random()*2000);
+later(busy+wait(3000,6500),next);
+}
+later(wait(2000,4000),next);
 }
 </script>
 </body>
