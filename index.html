@@ -71,12 +71,12 @@ a+a{margin-top:16px}
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 const eyes=document.querySelector(".eyes"),wait=(a,b)=>a+Math.random()*(b-a),later=(ms,f)=>setTimeout(f,ms);
 let opening;
-function shut(ms){eyes.classList.add("shut");clearTimeout(opening);opening=later(ms,()=>eyes.classList.remove("shut"))}
+function shut(ms,then){eyes.classList.add("shut");clearTimeout(opening);opening=later(ms,()=>{then&&then();eyes.classList.remove("shut")})}
 function blink(){shut(120)}
 function move(on,how){
 if(how=="turn")return eyes.classList.toggle("look",on);
-eyes.classList.add("snap");shut(140);
-later(70,()=>eyes.classList.toggle("look",on));later(140,()=>eyes.classList.remove("snap"));
+eyes.classList.add("snap");shut(140,()=>eyes.classList.toggle("look",on));
+later(200,()=>eyes.classList.remove("snap"));
 }
 const looks=[["blink","blink"],["turn","turn"],["turn","blink"],["blink","turn"],["turn","turn",true]];
 function next(){
