@@ -66,18 +66,7 @@ a+a{margin-top:16px}
 </main>
 <script>
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
-const eyes=document.querySelector(".eyes"),box=document.querySelector(".turtle");
-let back;
-function look(x,y){
-const r=box.getBoundingClientRect(),v=box.viewBox.baseVal,b=eyes.getBBox(),k=r.width/v.width;
-const vx=x-r.left-(b.x+b.width/2-v.x)*k,vy=y-r.top-(b.y+b.height/2-v.y)*k,d=Math.hypot(vx,vy);
-const dx=d<r.width*.15?0:Math.round(vx/d),dy=d<r.width*.15?0:Math.round(vy/d);
-eyes.setAttribute("transform",`translate(${dx} ${dy})`);
-}
-function ahead(){eyes.removeAttribute("transform")}
-addEventListener("pointermove",e=>{if(e.pointerType=="mouse")look(e.clientX,e.clientY)});
-document.documentElement.addEventListener("pointerleave",ahead);
-addEventListener("pointerdown",e=>{if(e.pointerType!="mouse"){look(e.clientX,e.clientY);clearTimeout(back);back=setTimeout(ahead,1500)}});
+const eyes=document.querySelector(".eyes");
 function blink(){
 eyes.classList.add("shut");
 setTimeout(()=>eyes.classList.remove("shut"),120);
