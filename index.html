@@ -16,8 +16,9 @@ main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-
 .stage{flex:none;width:32vw;max-width:468px;margin-right:6vw}
 .turtle{width:100%}
 .sleeping{opacity:0}
-@media(prefers-reduced-motion:no-preference){.idle{animation:blink 6s step-end infinite}.sleeping{animation:blink 6s step-end infinite reverse}}
+@media(prefers-reduced-motion:no-preference){.idle{animation:blink 6s step-end infinite}.sleeping{animation:shut 6s step-end infinite}}
 @keyframes blink{0%{opacity:1}96%{opacity:0}}
+@keyframes shut{0%{opacity:0}96%{opacity:1}}
 .ground{height:10px;margin-top:10px;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/40px 10px}
 .copy{flex:0 1 480px}
 h1{margin:0 0 40px}
