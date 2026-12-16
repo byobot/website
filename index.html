@@ -17,6 +17,8 @@ main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-
 .stage{flex:none;width:34vw;margin-right:6vw}
 .sleeping,.shut .idle{opacity:0}
 .shut .sleeping{opacity:1}
+.eyes{transition:transform .35s ease-in-out}
+.look{transform:translateX(-.5px)}
 .ground{height:0.6944vw;margin-top:1.3889vw;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/2.72vw 0.6944vw}
 .copy{width:33.6111vw;display:flex;flex-direction:column}
 h1{margin:0}
@@ -67,20 +69,17 @@ a+a{margin-top:16px}
 <script>
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 const eyes=document.querySelector(".eyes"),wait=(a,b)=>a+Math.random()*(b-a);
-let glancing=false;
 function shut(ms){eyes.classList.add("shut");setTimeout(()=>eyes.classList.remove("shut"),ms)}
 function blink(){
-if(!glancing){shut(120);if(Math.random()<.2)setTimeout(()=>shut(100),260)}
+shut(120);if(Math.random()<.2)setTimeout(()=>shut(100),260);
 setTimeout(blink,wait(2500,6500));
 }
-function glance(){
-glancing=true;
-eyes.setAttribute("transform",`translate(${Math.random()<.5?-1:1} 0)`);
-setTimeout(()=>{eyes.removeAttribute("transform");setTimeout(()=>{shut(120);glancing=false},250)},wait(700,1100));
-setTimeout(glance,wait(14000,28000));
+function look(){
+eyes.classList.add("look");setTimeout(()=>eyes.classList.remove("look"),wait(2000,3200));
+setTimeout(look,wait(20000,40000));
 }
 setTimeout(blink,wait(1500,3500));
-setTimeout(glance,wait(5000,9000));
+setTimeout(look,wait(6000,10000));
 }
 </script>
 </body>
