@@ -41,7 +41,7 @@ def main(mascot_path, template_path, out_path):
 
     eyes = {name: face(name) for name in ("idle", "sleeping")}
     body = "".join(f'<path fill="{hex_of[c]}" d="{d}"/>' for c, d in runs(grid, hex_of).items())
-    body += "".join(f'<path class="{name}" fill="{hex_of["p"]}" d="{d}"/>' for name, d in eyes.items())
+    body += '<g class="eyes">' + "".join(f'<path class="{name}" fill="{hex_of["p"]}" d="{d}"/>' for name, d in eyes.items()) + "</g>"
 
     mark = m["wordmark"]
     ink, white = hex_of["#"], hex_of["w"]
