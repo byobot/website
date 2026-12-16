@@ -9,20 +9,44 @@
 <link rel="apple-touch-icon" href="icon.png">
 <style>
 {{colors}}
-body{font:18px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-width:40rem;margin:0 auto;padding:3rem 1.25rem;
-background:var(--bg);color:var(--fg)}
-h1{margin:0 0 1.5rem}.wordmark{display:block;width:100%;height:auto}
-p{margin:0 0 2.5rem}
-a{font-weight:bold;display:inline-block;padding:.6rem 1.25rem;margin:0 1rem 1rem 0;border:2px solid var(--fg);
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+svg{display:block}
+main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:6vh 6vw}
+.stage{flex:none;width:32vw;max-width:468px;margin-right:6vw}
+.turtle{width:100%}
+.sleeping{opacity:0}
+@media(prefers-reduced-motion:no-preference){.idle{animation:blink 6s step-end infinite}.sleeping{animation:blink 6s step-end infinite reverse}}
+@keyframes blink{0%{opacity:1}96%{opacity:0}}
+.ground{height:10px;margin-top:10px;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/40px 10px}
+.copy{flex:0 1 480px}
+h1{margin:0 0 40px}
+.wordmark{width:100%}
+p{font-size:22px;line-height:1.55;margin:0 0 48px}
+a{font-weight:bold;display:inline-block;padding:.6rem 1.25rem;margin:0 16px 16px 0;border:2px solid var(--fg);
 background:var(--bg);color:var(--fg);text-decoration:none;box-shadow:4px 4px 0 var(--fg)}
 a:first-of-type{background:var(--pink);color:var(--on-pink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:700px){
+main{flex-direction:column;align-items:stretch;padding:32px 22px}
+.stage{width:62%;margin:0 0 32px}
+.ground{height:6px;margin-top:6px;background-size:24px 6px}
+.copy{flex:none}
+h1{margin-bottom:28px}
+p{font-size:17px;margin-bottom:36px}
+a{display:block;text-align:center;margin:0 0 16px}
+}
 </style>
 </head>
 <body>
+<main>
+<div class="stage">{{turtle}}<div class="ground"></div></div>
+<div class="copy">
 <h1>{{wordmark}}</h1>
 <p>an open source personal health operating system.<br>you own your data.<br>bring any agent.</p>
 <a href="https://docs.byobot.app">Read the docs</a>
 <a href="https://github.com/byobot/byobot">See the code</a>
+</div>
+</main>
 </body>
 </html>
