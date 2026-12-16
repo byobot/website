@@ -19,20 +19,21 @@ main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-
 @media(prefers-reduced-motion:no-preference){.idle{animation:blink 6s step-end infinite}.sleeping{animation:shut 6s step-end infinite}}
 @keyframes blink{0%{opacity:1}96%{opacity:0}}
 @keyframes shut{0%{opacity:0}96%{opacity:1}}
-.ground{width:73vw;height:.7vw;margin-top:.7vw;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/2.7547vw .7vw}
-.copy{width:33vw;padding-bottom:1.4vw;display:flex;flex-direction:column;justify-content:space-between}
+.ground{width:73.6111vw;height:0.6944vw;margin-top:0.6944vw;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/2.7778vw 0.6944vw}
+.copy{width:33.6111vw;padding-bottom:.6944vw;display:flex;flex-direction:column}
 h1{margin:0}
-p{font-size:1.5vw;line-height:1.55;margin:0}
+p{font-size:1.5vw;line-height:1.55;margin:auto 0 0}
 .aside{color:var(--accent)}
-nav{padding-bottom:4px}
+nav{margin:auto 0;padding-bottom:calc(4px + .5vw)}
 a{font-size:1.25vw;font-weight:bold;display:inline-block;padding:.6em 1.25em;margin-right:16px;border:2px solid var(--fg);
 background:var(--bg);color:var(--fg);text-decoration:none;box-shadow:4px 4px 0 var(--fg)}
 a:first-child{background:var(--pink);color:var(--on-pink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(min-width:1440px){
 .stage{width:490px;margin-right:86px}
-.ground{width:1051px;height:10px;margin-top:10px;background-size:39.66px 10px}
-.copy{width:475px;padding-bottom:20px}
+.ground{width:1060px;height:10px;margin-top:10px;background-size:40px 10px}
+.copy{width:484px;padding-bottom:10px}
+nav{padding-bottom:11px}
 p{font-size:22px}
 a{font-size:18px}
 }
@@ -45,7 +46,8 @@ main{flex-direction:column;align-items:center;padding:56px 24px 40px}
 .copy{flex:1;width:auto;padding:0;display:flex;flex-direction:column;justify-content:flex-start}
 h1,nav{margin-top:auto}
 h1{margin-bottom:28px}
-p{font-size:17px;margin-bottom:56px}
+p{font-size:17px;margin:0 0 56px}
+nav{margin-bottom:0;padding-bottom:4px}
 a{font-size:18px;display:block;text-align:center;margin:0 4px 0 0}
 a+a{margin-top:16px}
 }
