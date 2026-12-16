@@ -17,9 +17,12 @@ def runs(rows, colors):
 
 
 def svg(cls, rows, body, label=None):
+    """Wrap paths in an svg whose box hugs the drawn pixels, so edges line up on the page."""
+    ys = [y for y, r in enumerate(rows) if any(c != "." for c in r)]
+    xs = [x for x in range(len(rows[0])) if any(r[x] != "." for r in rows)]
+    box = f"{xs[0]} {ys[0]} {xs[-1] - xs[0] + 1} {ys[-1] - ys[0] + 1}"
     a11y = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
-    return (f'<svg class="{cls}" viewBox="0 0 {len(rows[0])} {len(rows)}" '
-            f'shape-rendering="crispEdges" {a11y}>{body}</svg>')
+    return f'<svg class="{cls}" viewBox="{box}" shape-rendering="crispEdges" {a11y}>{body}</svg>'
 
 
 def main(mascot_path, template_path, out_path):
