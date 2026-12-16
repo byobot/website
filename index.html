@@ -11,43 +11,55 @@
 {{colors}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
-svg{display:block}
+svg{display:block;width:100%;height:auto}
 main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:6vh 6vw}
-.stage{flex:none;width:32vw;max-width:468px;margin-right:6vw}
-.turtle{width:100%}
+.hero{display:flex}
+.stage{flex:none;width:34vw;margin-right:6vw}
 .sleeping{opacity:0}
 @media(prefers-reduced-motion:no-preference){.idle{animation:blink 6s step-end infinite}.sleeping{animation:shut 6s step-end infinite}}
 @keyframes blink{0%{opacity:1}96%{opacity:0}}
 @keyframes shut{0%{opacity:0}96%{opacity:1}}
-.ground{height:10px;margin-top:10px;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/40px 10px}
-.copy{flex:0 1 480px}
-h1{margin:0 0 40px}
-.wordmark{width:100%}
-p{font-size:22px;line-height:1.55;margin:0 0 48px}
+.ground{height:.7vw;margin-top:.7vw;opacity:.25;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%) 0 0/2.8vw .7vw;background-repeat:space}
+.copy{width:33vw;display:flex;flex-direction:column;justify-content:space-between}
+h1{margin:0}
+p{font-size:1.5vw;line-height:1.55;margin:0}
 .aside{color:var(--accent)}
-a{font-weight:bold;display:inline-block;padding:.6rem 1.25rem;margin:0 16px 16px 0;border:2px solid var(--fg);
+nav{padding-bottom:4px}
+a{font-size:1.25vw;font-weight:bold;display:inline-block;padding:.6em 1.25em;margin-right:16px;border:2px solid var(--fg);
 background:var(--bg);color:var(--fg);text-decoration:none;box-shadow:4px 4px 0 var(--fg)}
-a:first-of-type{background:var(--pink);color:var(--on-pink)}
+a:first-child{background:var(--pink);color:var(--on-pink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:700px){
-main{flex-direction:column;align-items:stretch;padding:32px 22px}
+@media(min-width:1440px){
+.stage{width:490px;margin-right:86px}
+.ground{height:10px;margin-top:10px;background-size:40px 10px}
+.copy{width:475px}
+p{font-size:22px}
+a{font-size:18px}
+}
+@media(max-width:1023px){
+main{padding:32px 22px}
+.hero{display:block;width:100%;max-width:480px}
 .stage{width:62%;margin:0 0 32px}
 .ground{height:6px;margin-top:6px;background-size:24px 6px}
-.copy{flex:none}
+.copy{width:auto;display:block}
 h1{margin-bottom:28px}
 p{font-size:17px;margin-bottom:36px}
-a{display:block;text-align:center;margin:0 0 16px}
+a{font-size:18px;display:block;text-align:center;margin:0 4px 16px 0}
 }
 </style>
 </head>
 <body>
 <main>
+<div class="hero">
 <div class="stage">{{turtle}}<div class="ground"></div></div>
 <div class="copy">
 <h1>{{wordmark}}</h1>
 <p>an open source personal health operating system.<br>you own your data.<br>bring any agent.<br><span class="aside">(plus an opinionated workout app)</span></p>
+<nav>
 <a href="https://docs.byobot.app">Read the docs</a>
 <a href="https://github.com/byobot/byobot">See the code</a>
+</nav>
+</div>
 </div>
 </main>
 </body>
